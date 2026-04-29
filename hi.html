@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>For You ❤️ | Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at 10% 30%, #0a0a0a, #030303);
+    min-height: 100vh;
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+
+  /* Sections */
+  .section {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Premium Glass Card */
+  .glass-card {
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(20px);
+    border-radius: 48px;
+    padding: 32px 24px;
+    width: 100%;
+    max-width: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+    transition: all 0.2s ease;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #fff, #ffb7c5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 500;
+    color: #f0f0f0;
+    margin-bottom: 12px;
+  }
+
+  img {
+    width: 100%;
+    max-width: 280px;
+    border-radius: 32px;
+    margin: 16px 0;
+    object-fit: cover;
+    aspect-ratio: 1 / 1;
+    box-shadow: 0 20px 35px -10px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255, 90, 110, 0.5);
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .btn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 60px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: auto;
+    min-width: 120px;
+    background: rgba(30,30,40,0.9);
+    color: white;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(105deg, #ff4d6d, #ff1e4d);
+    box-shadow: 0 5px 15px rgba(255, 30, 77, 0.4);
+    border: none;
+    color: white;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.96);
+  }
+
+  .btn-outline {
+    background: rgba(255,255,240,0.08);
+    border: 1px solid rgba(255,255,200,0.25);
+  }
+
+  /* No button runner */
+  .no-run-btn {
+    position: relative;
+    transition: all 0.08s linear;
+  }
+
+  /* Quiz Options */
+  .quiz-option {
+    background: rgba(255,255,245,0.08);
+    margin: 12px 0;
+    padding: 14px 12px;
+    border-radius: 60px;
+    font-weight: 500;
+    transition: 0.15s;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,210,0.1);
+    font-size: 16px;
+  }
+
+  .quiz-option:active {
+    background: #ff4d6d;
+    transform: scale(0.97);
+  }
+
+  /* Celebration particles */
+  .confetti-particle {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: gold;
+    top: -10px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: fallLinear 2.5s linear forwards;
+  }
+
+  @keyframes fallLinear {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .balloon-particle {
+    position: fixed;
+    bottom: -80px;
+    width: 38px;
+    height: 48px;
+    border-radius: 50% 50% 50% 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 6s ease-in forwards;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-120vh) rotate(15deg);
+      opacity: 0;
+    }
+  }
+
+  /* Sparkle effect */
+  .sparkle {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spark 1.2s ease-out forwards;
+  }
+
+  @keyframes spark {
+    0% { opacity: 1; transform: scale(1);}
+    100% { opacity: 0; transform: scale(2.5);}
+  }
+
+  /* Birthday banner gradient */
+  .banner {
+    font-size: 30px;
+    font-weight: 800;
+    background: linear-gradient(120deg, #FFD166, #FF6B8B, #C084FC);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .caption {
+    font-size: 15px;
+    color: #ccc;
+    margin-top: 12px;
+  }
+
+  /* progress */
+  .progress-text {
+    font-size: 13px;
+    color: #ff8aa5;
+    margin-top: 20px;
+  }
+
+  /* responsive touches */
+  @media (max-width: 480px) {
+    .glass-card {
+      padding: 28px 18px;
+      max-width: 92%;
+    }
+    h1 {
+      font-size: 26px;
+    }
+    .btn {
+      padding: 12px 18px;
+      font-size: 16px;
+      min-width: 110px;
+    }
+    .quiz-option {
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOVE SCREEN -->
+<div class="section active" id="loveScreen">
+  <div class="glass-card">
+    <h1>✨ Do you love me? ✨</h1>
+    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&h=400&fit=crop" alt="romantic moment" loading="lazy">
+    <div class="btn-group">
+      <button class="btn btn-primary" id="yesLoveBtn">Yes ❤️</button>
+      <button class="btn btn-outline" id="noLoveBtn">No 💔</button>
+    </div>
+    <div class="caption">(the "No" button runs away 😏)</div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="section" id="quizScreen">
+  <div class="glass-card">
+    <h1 id="quizQuestion">Loading...</h1>
+    <div id="quizOptionsContainer"></div>
+    <div class="progress-text" id="quizProgress"></div>
+  </div>
+</div>
+
+<!-- CELEBRATION (YAY) -->
+<div class="section" id="celebrateScreen">
+  <div class="glass-card">
+    <h1>🎉 Yayyy! You're amazing 🎉</h1>
+    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=400&fit=crop" alt="celebrate">
+    <button class="btn btn-primary" id="nextSurpriseBtn">Open Surprise 🎁</button>
+  </div>
+</div>
+
+<!-- SURPRISE GATE -->
+<div class="section" id="surpriseScreen">
+  <div class="glass-card">
+    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=400&h=400&fit=crop" alt="gift box">
+    <h1>🎀 Wanna see the real surprise? 🎀</h1>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="finalYesBtn">Yes! Show me 🎂</button>
+      <button class="btn btn-outline" id="forceNoBtn">No 😤</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORCE SCREEN (if user clicks no on surprise) -->
+<div class="section" id="forceScreen">
+  <div class="glass-card">
+    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop" alt="dramatic">
+    <h1>😤 How dare you say no! 😤</h1>
+    <button class="btn btn-primary" id="forceFinalBtn">Okay okay! Yes 👉👈</button>
+  </div>
+</div>
+
+<!-- FINAL BIRTHDAY BLAST -->
+<div class="section" id="finalScreen">
+  <div class="glass-card">
+    <div class="banner">🎂 HAPPY BIRTHDAY 🎂</div>
+    <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=400&h=400&fit=crop" alt="birthday cake celebration">
+    <h2>You are the sweetest! 🍰✨</h2>
+    <div class="caption">Wishing you infinite joy and love 💖</div>
+    <button class="btn btn-primary" id="replayBtn" style="margin-top: 18px;">🎈 Relive Magic 🎈</button>
+  </div>
+</div>
+
+<script>
+  // ----- QUIZ DATA (personalized)
+  const quizData = [
+    { question: "💜 What's my favorite color? 💜", options: ["Black", "Blue", "Purple", "Pink"], answer: "Purple" },
+    { question: "🎨 What makes me truly happy? 🎨", options: ["Eating food", "Designing & creating", "Going out party", "Styling outfits"], answer: "Designing & creating" },
+    { question: "🍓 Favorite dessert / treat? 🍓", options: ["Paneer Tikka", "Boba Tea", "Corndog", "Strawberry Sandae"], answer: "Strawberry Sandae" }
+  ];
+  let currentQuizIdx = 0;
+  let quizActive = false;
+
+  // DOM Elements
+  const loveScreen = document.getElementById('loveScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const celebrateScreen = document.getElementById('celebrateScreen');
+  const surpriseScreen = document.getElementById('surpriseScreen');
+  const forceScreen = document.getElementById('forceScreen');
+  const finalScreen = document.getElementById('finalScreen');
+
+  const yesLoveBtn = document.getElementById('yesLoveBtn');
+  const noLoveBtn = document.getElementById('noLoveBtn');
+  const nextSurpriseBtn = document.getElementById('nextSurpriseBtn');
+  const finalYesBtn = document.getElementById('finalYesBtn');
+  const forceNoBtn = document.getElementById('forceNoBtn');
+  const forceFinalBtn = document.getElementById('forceFinalBtn');
+  const replayBtn = document.getElementById('replayBtn');
+
+  // helper: switch section
+  function showSection(sectionId) {
+    const sections = ['loveScreen', 'quizScreen', 'celebrateScreen', 'surpriseScreen', 'forceScreen', 'finalScreen'];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    });
+    const target = document.getElementById(sectionId);
+    if (target) target.classList.add('active');
+  }
+
+  // LOAD QUIZ
+  function loadQuiz() {
+    if (currentQuizIdx >= quizData.length) {
+      // quiz complete → celebrate
+      triggerPartyEffects();
+      showSection('celebrateScreen');
+      return;
+    }
+    const qItem = quizData[currentQuizIdx];
+    document.getElementById('quizQuestion').innerText = qItem.question;
+    const container = document.getElementById('quizOptionsContainer');
+    container.innerHTML = '';
+    qItem.options.forEach(opt => {
+      const optDiv = document.createElement('div');
+      optDiv.className = 'quiz-option';
+      optDiv.innerText = opt;
+      optDiv.addEventListener('click', (e) => {
+        e.stopPropagation();
+        checkAnswer(opt, qItem.answer);
+      });
+      container.appendChild(optDiv);
+    });
+    document.getElementById('quizProgress').innerText = `Question ${currentQuizIdx+1} of ${quizData.length}`;
+  }
+
+  function checkAnswer(selected, correct) {
+    if (selected === correct) {
+      // correct, move to next
+      currentQuizIdx++;
+      if (currentQuizIdx < quizData.length) {
+        loadQuiz();
+      } else {
+        // all correct, go to celebrate
+        triggerPartyEffects();
+        showSection('celebrateScreen');
+      }
+    } else {
+      // wrong answer feedback (gentle but funny)
+      const wrongMsg = document.createElement('div');
+      wrongMsg.innerText = '❌ Oops! Try again, cutie 😘';
+      wrongMsg.style.color = '#ff8a9f';
+      wrongMsg.style.marginTop = '12px';
+      wrongMsg.style.fontSize = '14px';
+      const container = document.getElementById('quizOptionsContainer');
+      const existing = document.querySelector('.wrong-temp');
+      if(existing) existing.remove();
+      wrongMsg.classList.add('wrong-temp');
+      container.appendChild(wrongMsg);
+      setTimeout(() => { if(wrongMsg.parentNode) wrongMsg.remove(); }, 1000);
+      // shake effect
+      const card = document.querySelector('#quizScreen .glass-card');
+      if(card) {
+        card.style.transform = 'translateX(4px)';
+        setTimeout(() => { card.style.transform = ''; }, 150);
+      }
+    }
+  }
+
+  // celebration effects (confetti + balloons + sparkles)
+  function triggerPartyEffects() {
+    // confetti burst
+    for (let i = 0; i < 120; i++) {
+      createConfetti();
+    }
+    for (let i = 0; i < 18; i++) {
+      createBalloon();
+    }
+    for (let i = 0; i < 40; i++) {
+      createSparkle();
+    }
+  }
+
+  function createConfetti() {
+    const conf = document.createElement('div');
+    conf.classList.add('confetti-particle');
+    const colors = ['#ff4d6d', '#ffb347', '#4c9aff', '#c084fc', '#ff6d8c', '#3bc9db'];
+    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+    conf.style.left = Math.random() * 100 + '%';
+    conf.style.width = Math.random() * 10 + 5 + 'px';
+    conf.style.height = Math.random() * 8 + 6 + 'px';
+    conf.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
+    conf.style.animationDuration = Math.random() * 2 + 1.5 + 's';
+    document.body.appendChild(conf);
+    setTimeout(() => { if(conf.parentNode) conf.remove(); }, 2800);
+  }
+
+  function createBalloon() {
+    const bal = document.createElement('div');
+    bal.classList.add('balloon-particle');
+    const hue = Math.random() * 360;
+    bal.style.background = `hsl(${hue}, 80%, 65%)`;
+    bal.style.left = Math.random() * 90 + 5 + '%';
+    bal.style.width = Math.random() * 28 + 28 + 'px';
+    bal.style.height = Math.random() * 32 + 36 + 'px';
+    bal.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(bal);
+    setTimeout(() => { if(bal.parentNode) bal.remove(); }, 6000);
+  }
+
+  function createSparkle() {
+    const sp = document.createElement('div');
+    sp.classList.add('sparkle');
+    sp.style.left = Math.random() * 100 + '%';
+    sp.style.top = Math.random() * 80 + 10 + '%';
+    sp.style.background = `hsl(${Math.random() * 60 + 30}, 100%, 70%)`;
+    document.body.appendChild(sp);
+    setTimeout(() => { if(sp.parentNode) sp.remove(); }, 1100);
+  }
+
+  // NO button run away logic (smooth and mobile friendly)
+  let runawayActive = true;
+  function setupRunawayButton() {
+    if (!noLoveBtn) return;
+    const moveNoBtn = () => {
+      if (!runawayActive) return;
+      const parentRect = loveScreen.getBoundingClientRect();
+      const btnRect = noLoveBtn.getBoundingClientRect();
+      const maxX = Math.max(30, window.innerWidth - btnRect.width - 40);
+      const maxY = Math.max(30, window.innerHeight - btnRect.height - 100);
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+      noLoveBtn.style.position = 'fixed';
+      noLoveBtn.style.left = `${randomX}px`;
+      noLoveBtn.style.top = `${randomY}px`;
+      noLoveBtn.style.zIndex = '200';
+    };
+    noLoveBtn.addEventListener('mouseenter', moveNoBtn);
+    noLoveBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoBtn();
+    });
+    // initial style
+    noLoveBtn.style.position = 'relative';
+  }
+
+  // Start quiz flow
+  function startQuizFlow() {
+    currentQuizIdx = 0;
+    quizActive = true;
+    showSection('quizScreen');
+    loadQuiz();
+  }
+
+  // force yes final redirect
+  function finalCelebration() {
+    triggerPartyEffects();
+    showSection('finalScreen');
+  }
+
+  // reset everything (replay)
+  function fullReset() {
+    currentQuizIdx = 0;
+    runawayActive = true;
+    showSection('loveScreen');
+    // reset no button position style
+    if (noLoveBtn) {
+      noLoveBtn.style.position = 'relative';
+      noLoveBtn.style.left = '';
+      noLoveBtn.style.top = '';
+    }
+    // reset any lingering particles (optional)
+    const particles = document.querySelectorAll('.confetti-particle, .balloon-particle, .sparkle');
+    particles.forEach(p => p.remove());
+  }
+
+  // ----- EVENT HANDLERS (mobile + click) -----
+  yesLoveBtn.addEventListener('click', () => {
+    startQuizFlow();
+  });
+
+  // No button: also small message + runaway + after 3 attempts? we keep simple, but if clicked? prevent accidental
+  noLoveBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    // playful alert
+    const fakeAlert = document.createElement('div');
+    fakeAlert.innerText = '💕 You can’t escape love! Click YES instead 💕';
+    fakeAlert.style.position = 'fixed';
+    fakeAlert.style.bottom = '30px';
+    fakeAlert.style.left = '50%';
+    fakeAlert.style.transform = 'translateX(-50%)';
+    fakeAlert.style.backgroundColor = '#ff4d6d';
+    fakeAlert.style.color = 'white';
+    fakeAlert.style.padding = '12px 20px';
+    fakeAlert.style.borderRadius = '40px';
+    fakeAlert.style.fontSize = '14px';
+    fakeAlert.style.fontWeight = 'bold';
+    fakeAlert.style.zIndex = '9999';
+    fakeAlert.style.backdropFilter = 'blur(8px)';
+    fakeAlert.style.whiteSpace = 'nowrap';
+    document.body.appendChild(fakeAlert);
+    setTimeout(() => fakeAlert.remove(), 1800);
+    // slight rumble
+    noLoveBtn.style.transform = 'scale(0.95)';
+    setTimeout(() => { if(noLoveBtn) noLoveBtn.style.transform = ''; }, 150);
+  });
+
+  nextSurpriseBtn.addEventListener('click', () => {
+    showSection('surpriseScreen');
+    triggerPartyEffects(); // little joy
+  });
+
+  finalYesBtn.addEventListener('click', () => {
+    finalCelebration();
+  });
+
+  forceNoBtn.addEventListener('click', () => {
+    // go to force screen (dramatic)
+    showSection('forceScreen');
+  });
+
+  forceFinalBtn.addEventListener('click', () => {
+    finalCelebration();
+  });
+
+  replayBtn.addEventListener('click', () => {
+    fullReset();
+  });
+
+  // additional: if user clicks on no button at surprise, we already handled.
+
+  // attach additional dynamic for restart if needed, but reset all sections on replay
+  // also load initial runaway
+  setupRunawayButton();
+
+  // preload effect for any celebration at start? optional
+  // ensure that any unclosed particles get removed after navigation
+  window.addEventListener('resize', () => {
+    if (noLoveBtn && noLoveBtn.style.position === 'fixed') {
+      // reposition if window changes (keep inside bounds)
+      const btnRect = noLoveBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - btnRect.width - 20;
+      const maxY = window.innerHeight - btnRect.height - 80;
+      let leftVal = parseFloat(noLoveBtn.style.left);
+      let topVal = parseFloat(noLoveBtn.style.top);
+      if (leftVal > maxX) noLoveBtn.style.left = `${Math.max(10, maxX)}px`;
+      if (topVal > maxY) noLoveBtn.style.top = `${Math.max(10, maxY)}px`;
+    }
+  });
+
+  // optional: add fallback for start quiz via yesLoveBtn already works
+  // also small mobile haptic touch optimization
+  const allBtns = document.querySelectorAll('.btn');
+  allBtns.forEach(btn => {
+    btn.addEventListener('touchstart', (e) => {
+      // just to improve responsiveness, no double tap zoom issues
+    }, { passive: false });
+  });
+
+  // additional bonus: final screen repeating effect: create floating hearts?
+  function finalFloatingHearts() {
+    if (document.getElementById('finalScreen').classList.contains('active')) {
+      const heart = document.createElement('div');
+      heart.innerHTML = '❤️';
+      heart.style.position = 'fixed';
+      heart.style.bottom = '-20px';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.fontSize = Math.random() * 20 + 18 + 'px';
+      heart.style.opacity = '0.7';
+      heart.style.animation = 'floatUp 4s linear forwards';
+      heart.style.pointerEvents = 'none';
+      heart.style.zIndex = '1000';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+      setTimeout(finalFloatingHearts, 800);
+    } else {
+      setTimeout(() => { if(document.getElementById('finalScreen').classList.contains('active')) finalFloatingHearts(); }, 500);
+    }
+  }
+
+  // observe final screen to activate heart rain
+  const observer = new MutationObserver(() => {
+    if (finalScreen.classList.contains('active')) {
+      if (!window._heartRainActive) {
+        window._heartRainActive = true;
+        finalFloatingHearts();
+      }
+    } else {
+      window._heartRainActive = false;
+    }
+  });
+  observer.observe(finalScreen, { attributes: true, attributeFilter: ['class'] });
+
+  // trigger initial cleanup
+  window._heartRainActive = false;
+</script>
+</body>
+</html>
